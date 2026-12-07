@@ -1,0 +1,17 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { deviceInstanceSchema, type DeviceInstance } from "./device-instance.js";
+
+export type GetDeviceInstanceResult = {
+  deviceInstance?: DeviceInstance;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const getDeviceInstanceResultSchema: Schema<GetDeviceInstanceResult> =
+  s.object<GetDeviceInstanceResult>(
+    {
+      deviceInstance: s.optional(s.lazy(() => deviceInstanceSchema)),
+    },
+    { additionalProperties: s.json() },
+  );
